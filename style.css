@@ -1,0 +1,55 @@
+:root {
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #1d302d;
+    background: #e9eee9;
+    --primary: #205a4b;
+    --line: #cdd9d0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 42rem); margin: clamp(2rem, 8vw, 5rem) auto; }
+h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1; letter-spacing: -.06em; }
+.intro p { margin: .8rem 0 1.5rem; color: #455e57; }
+.workspace, dialog {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    padding: clamp(1.1rem, 4vw, 2rem);
+    box-shadow: 0 1rem 2rem #213e2f0c;
+}
+.progress-block { margin-bottom: 1.4rem; }
+.progress-block p { margin: 0 0 .35rem; font-size: .9rem; font-weight: 650; }
+progress { display: block; width: 100%; accent-color: var(--primary); }
+label { display: block; margin-bottom: .35rem; font-weight: 650; }
+.form-row, .dialog-actions { display: flex; gap: .55rem; }
+.form-row input { flex: 1; min-width: 0; }
+input, button { font: inherit; }
+input[type="text"], button {
+    min-height: 2.7rem;
+    padding: .5rem .7rem;
+    border: 1px solid #9db1a7;
+    border-radius: .6rem;
+    background: #fff;
+    color: inherit;
+}
+button { cursor: pointer; font-weight: 650; }
+button:hover { background: #e9f1ed; }
+.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.primary:hover, .primary:focus-visible { background: #164638; }
+button[aria-pressed="true"] { color: #144439; background: #dcebe3; border-color: #7da195; }
+:focus-visible { outline: 3px solid #287f68; outline-offset: 3px; }
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.4rem; }
+#items { list-style: none; padding: 0; margin: .8rem 0 0; }
+#items li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+#items label { display: flex; align-items: center; gap: .6rem; flex: 1 1 11rem; margin: 0; min-height: 2.5rem; overflow-wrap: anywhere; }
+#items input { accent-color: var(--primary); width: 1.2rem; height: 1.2rem; flex: none; }
+#items input:checked + span { text-decoration: line-through; color: #4a6259; }
+#items button { min-height: 2.3rem; padding: .3rem .6rem; font-size: .85rem; }
+.empty, #status { color: #455e57; }
+#status:empty { display: none; }
+dialog { color: inherit; width: min(100% - 2rem, 27rem); }
+dialog::backdrop { background: #15241d77; }
+dialog h2 { margin: 0 0 .75rem; }
+dialog input { width: 100%; }
+.dialog-actions { margin-top: 1rem; justify-content: flex-end; }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A personal bucket list with progress tracking, saved in your browser.">
+    <title>Bucket List</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <h1>Bucket List</h1>
+            <p>Keep track of the things you want to do.</p>
+        </header>
+
+        <div class="workspace">
+            <div class="progress-block">
+                <p id="count" aria-live="polite">0 of 0 complete</p>
+                <progress id="progress" aria-label="Bucket list progress" max="1" value="0"></progress>
+            </div>
+            <form id="add-item">
+                <label for="item">Add something to your list</label>
+                <div class="form-row">
+                    <input id="item" type="text" maxlength="160" placeholder="See the northern lights" required>
+                    <button class="primary" type="submit">Add</button>
+                </div>
+            </form>
+
+            <div class="filters" aria-label="Filter list">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="open" aria-pressed="false">To do</button>
+                <button type="button" data-filter="done" aria-pressed="false">Completed</button>
+            </div>
+            <p id="empty" class="empty"></p>
+            <ul id="items"></ul>
+            <p id="status" role="status"></p>
+        </div>
+
+        <dialog id="edit-dialog">
+            <form id="edit-item">
+                <h2>Edit item</h2>
+                <label for="edit-title">Item text</label>
+                <input id="edit-title" type="text" maxlength="160" required>
+                <div class="dialog-actions">
+                    <button id="cancel-edit" type="button">Cancel</button>
+                    <button class="primary" type="submit">Save</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
